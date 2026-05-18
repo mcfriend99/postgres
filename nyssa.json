@@ -1,0 +1,22 @@
+{
+  "name": "postgres", 
+  "version": "1.0.0", 
+  "description": "An enterprise-grade PostgreSQL client library for the Blade programming language environment", 
+  "homepage": "", 
+  "tags": [
+    "postgres", 
+    "postgresql", 
+    "sql", 
+    "postgresql-client", 
+    "sql-client", 
+    "psql", 
+    "pgsql"
+  ], 
+  "author": "Richard Ore <eqliqandfriends@gmail.com>", 
+  "license": "MIT", 
+  "sources": [
+    "https://nyssa.bladelang.org"
+  ], 
+  "deps": {}, 
+  "cvs_deps": {}
+}
