@@ -9,7 +9,7 @@ lifetime of the connection.  Repeated executions skip the parse phase and
 go straight to the bind/execute cycle, significantly reducing latency for
 hot-path queries.
 ### Example
-```blade
+```zuri
 import postgres { Connection, DataTypeOIDs }
 var conn = Connection('postgres://localhost/mydb')
 conn.connect()

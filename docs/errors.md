@@ -6,7 +6,7 @@ Exception hierarchy for the postgres client library.
 All postgres exceptions extend `PostgresError` which itself extends the
 built-in `Exception`, so callers can catch the entire family with a single
 `catch` block while still being able to discriminate finer-grained types.
-```blade
+```zuri
 catch {
   conn.query('bad sql')
 } as e

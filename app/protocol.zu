@@ -467,7 +467,7 @@ class Protocol {
    * binding and binary result decoding.
    *
    * @param  string  sql          Parameterised SQL ($1, $2, …).
-   * @param  list    params       Blade parameter values.
+   * @param  list    params       Zuri parameter values.
    * @param  list    param_oids   OIDs for each parameter (may be empty list).
    * @param  string  portal       Portal name ('' for unnamed).
    * @param  string  stmt_name    Prepared statement name ('' for unnamed).
@@ -943,7 +943,7 @@ class Protocol {
   }
 
   # -------------------------------------------------------------------------
-  # OID inference from Blade value type
+  # OID inference from Zuri value type
   # -------------------------------------------------------------------------
 
   _infer_oid(v) {

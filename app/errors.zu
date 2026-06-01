@@ -5,7 +5,7 @@
  * built-in `Exception`, so callers can catch the entire family with a single
  * `catch` block while still being able to discriminate finer-grained types.
  *
- * ```blade
+ * ```zuri
  * catch {
  *   conn.query('bad sql')
  * } as e

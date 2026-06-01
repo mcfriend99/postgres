@@ -1,8 +1,8 @@
 # postgres
 
-An enterprise-grade PostgreSQL client library for the Blade programming
+An enterprise-grade PostgreSQL client library for the Zuri programming
 language, implementing the PostgreSQL Frontend/Backend wire protocol
-(version 3.0) in pure Blade with full binary type encoding and decoding.
+(version 3.0) in pure Zuri with full binary type encoding and decoding.
 ## Features
 - **Single connections** via `Connection` for straightforward use-cases.
 - **Connection pooling** via `Pool` for high-throughput applications.
@@ -10,13 +10,13 @@ language, implementing the PostgreSQL Frontend/Backend wire protocol
 - **Named prepared statements** for optimised, repeatable query execution.
 - **Doubly-linked cache cursors** for memory-efficient result streaming.
 - **LISTEN / NOTIFY** for real-time async notifications.
-- **Extensible type system** — register custom OID ↔ Blade type mappings.
+- **Extensible type system** — register custom OID ↔ Zuri type mappings.
 - **Array support** — multidimensional arrays with fast binary encode/decode.
 - **SASL / MD5 / clear-text** authentication.
 - **SSL/TLS** upgrade via the `ssl` module.
 - **Auto resource cleanup** with `close()` on all disposable objects.
 ## Quick start
-```blade
+```zuri
 import postgres { Connection }
 var conn = Connection('postgres://localhost/mydb')
 conn.connect()
@@ -46,7 +46,7 @@ connection is automatically returned to the pool rather than being closed.
 - **Acquire timeout** — if no connection is available within
   `pool.acquireTimeoutMillis`, a `PoolExhaustedError` is raised.
 ## Example
-```blade
+```zuri
 import postgres { Pool }
 var db = Pool({
   host:     'localhost',
@@ -73,7 +73,7 @@ Exception hierarchy for the postgres client library.
 All postgres exceptions extend `PostgresError` which itself extends the
 built-in `Exception`, so callers can catch the entire family with a single
 `catch` block while still being able to discriminate finer-grained types.
-```blade
+```zuri
 catch {
   conn.query('bad sql')
 } as e
@@ -92,7 +92,7 @@ drives the authentication handshake, and exposes a high-level API for
 query execution, prepared statements, cursors, and notifications.
 For connection pooling, use `Pool` instead.
 ## Example
-```blade
+```zuri
 import postgres { Connection, DataTypeOIDs }
 var conn = Connection('postgres://alice:secret@localhost:5432/mydb')
 conn.connect()
@@ -139,7 +139,7 @@ lifetime of the connection.  Repeated executions skip the parse phase and
 go straight to the bind/execute cycle, significantly reducing latency for
 hot-path queries.
 ### Example
-```blade
+```zuri
 import postgres { Connection, DataTypeOIDs }
 var conn = Connection('postgres://localhost/mydb')
 conn.connect()
@@ -163,7 +163,7 @@ PostgreSQL's `NOTIFY` mechanism allows one database session to signal other
 listening sessions asynchronously, enabling lightweight pub/sub patterns
 without polling.
 ### Example
-```blade
+```zuri
 import postgres { Connection }
 var conn = Connection('postgres://localhost/mydb')
 conn.connect()
@@ -199,7 +199,7 @@ PostgreSQL data type OIDs and the extensible type codec registry.
 Every PostgreSQL built-in type has a stable numeric OID. The `DataTypeOIDs`
 dict provides named constants so user code never needs to hard-code raw
 numbers:
-```blade
+```zuri
 import postgres { DataTypeOIDs }
 echo DataTypeOIDs.Int4   # 23
 echo DataTypeOIDs.Uuid   # 2950
@@ -209,9 +209,9 @@ The `TypeRegistry` maps OIDs to encoder / decoder function pairs.  The
 singleton `DefaultRegistry` is pre-loaded with codecs for every type listed
 in the type-mapping table.  Custom types can be registered with
 `TypeRegistry.register()`.
-```blade
+```zuri
 import postgres { TypeRegistry }
-# Register a custom "money" OID → Blade number codec
+# Register a custom "money" OID → Zuri number codec
 TypeRegistry.register(790, @(buf) {   # decode binary → number
   return buf_to_int64(buf) / 100.0
 }, @(value) {                          # encode number → binary

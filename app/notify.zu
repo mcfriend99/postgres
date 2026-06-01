@@ -7,7 +7,7 @@
  *
  * ### Example
  *
- * ```blade
+ * ```zuri
  * import postgres { Connection }
  *
  * var conn = Connection('postgres://localhost/mydb')
@@ -103,7 +103,7 @@ class NotificationListener {
    *
    * Multiple callbacks may be registered; they are called in order.
    *
-   * ```blade
+   * ```zuri
    * listener.on(@(n) {
    *   echo n.channel + ': ' + n.payload
    * })
@@ -148,7 +148,7 @@ class NotificationListener {
    * (0 = no limit).
    *
    * **Note:** This is a simple busy-wait loop.  For production use consider
-   * running the listener in a dedicated thread using Blade's `thread` module.
+   * running the listener in a dedicated thread using Zuri's `thread` module.
    *
    * @param number interval_ms  Poll interval in milliseconds (default 200).
    * @param number max_count    Stop after receiving this many notifications
@@ -164,7 +164,7 @@ class NotificationListener {
       total += self.poll()
       if max_count > 0 and total >= max_count { break }
       # Simple sleep approximation via a tight loop — replace with
-      # os.sleep(interval_ms) if available in your Blade version.
+      # os.sleep(interval_ms) if available in your Zuri version.
       var deadline = microtime() + interval_ms * 1000
       while microtime() < deadline {}
     }

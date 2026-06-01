@@ -18,7 +18,7 @@
  *
  * ## Example
  *
- * ```blade
+ * ```zuri
  * import postgres { Pool }
  *
  * var db = Pool({
@@ -206,7 +206,7 @@ class Pool {
    * Runs `fn(connection)` with an acquired connection, automatically releasing
    * it afterwards.  Useful for multi-statement transactions.
    *
-   * ```blade
+   * ```zuri
    * db.with_connection(@(conn) {
    *   conn.begin()
    *   conn.execute('update accounts set balance = balance - 100 where id = $1',

@@ -17,7 +17,7 @@ import .errors { ClosedError, QueryError }
  *
  * ### Example
  *
- * ```blade
+ * ```zuri
  * var result = conn.query('select id, name from users')
  * echo result.row_count()      # number of rows
  * echo result.rows[0]        # first row as a dict
@@ -159,7 +159,7 @@ class _CursorNode {
  *
  * ### Usage
  *
- * ```blade
+ * ```zuri
  * var result = conn.query(sql, { cursor: true })
  * var cursor = result.cursor
  *
@@ -172,7 +172,7 @@ class _CursorNode {
  *
  * ### Bidirectional navigation
  *
- * ```blade
+ * ```zuri
  * cursor.next()   # advance and return the next row (nil at end)
  * cursor.prev()   # move back and return the previous row (nil at start)
  * cursor.reset()  # rewind to before the first row

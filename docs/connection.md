@@ -8,7 +8,7 @@ drives the authentication handshake, and exposes a high-level API for
 query execution, prepared statements, cursors, and notifications.
 For connection pooling, use `Pool` instead.
 ## Example
-```blade
+```zuri
 import postgres { Connection, DataTypeOIDs }
 var conn = Connection('postgres://alice:secret@localhost:5432/mydb')
 conn.connect()
@@ -53,7 +53,7 @@ This module implements the following decorated functions: `@to_string`.
 - `application_name` (*string*)
 
   The application name sent to PostgreSQL in the startup message.
-  Defaults to `'blade-postgres'`.
+  Defaults to `'zuri-postgres'`.
 
 - `timeout` (*number*)
 
@@ -102,7 +102,7 @@ This module implements the following decorated functions: `@to_string`.
   | `rowMode`    | string | `'dict'` | `'dict'` (column names) or `'list'`.       |
   | `simple`     | bool   | `false`  | Use simple-query protocol (text only).     |
   ### Example — cursor
-  ```blade
+  ```zuri
   var result = conn.query(
     'select from large_table',
      { cursor: true, fetchSize: 500 }
@@ -143,7 +143,7 @@ This module implements the following decorated functions: `@to_string`.
   | `paramTypes` | list  | `[]`    | OID hints for each parameter.                 |
   | `name`       | string| auto    | Explicit statement name (must be unique).     |
   ### Example
-  ```blade
+  ```zuri
   var stmt = conn.prepare(
     'select from users where id = $1',
      { paramTypes: [DataTypeOIDs.Int4] }
@@ -196,7 +196,7 @@ This module implements the following decorated functions: `@to_string`.
 
   Runs `fn` inside a transaction, automatically committing on success and
   rolling back on any exception.
-  ```blade
+  ```zuri
   conn.transaction(@() {
     conn.execute('insert into log values ($1)', { params: ['event'] })
     conn.execute('update counters set n = n + 1')

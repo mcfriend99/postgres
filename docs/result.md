@@ -13,7 +13,7 @@ server-side portal, fetching rows in batches to minimise memory pressure.
 
 Holds the complete result of a query executed without cursor mode.
 ### Example
-```blade
+```zuri
 var result = conn.query('select id, name from users')
 echo result.row_count()      # number of rows
 echo result.rows[0]        # first row as a dict
@@ -94,7 +94,7 @@ Rows are fetched from the server in batches (`fetch_size`), cached in a
 doubly-linked list, and exposed through `next()` / `prev()` navigation.
 This minimises both memory usage and round-trips.
 ### Usage
-```blade
+```zuri
 var result = conn.query(sql, { cursor: true })
 var cursor = result.cursor
 var row
@@ -104,7 +104,7 @@ while ((row = cursor.next())) {
 cursor.close()
 ```
 ### Bidirectional navigation
-```blade
+```zuri
 cursor.next()   # advance and return the next row (nil at end)
 cursor.prev()   # move back and return the previous row (nil at start)
 cursor.reset()  # rewind to before the first row

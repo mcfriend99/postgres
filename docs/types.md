@@ -7,7 +7,7 @@ PostgreSQL data type OIDs and the extensible type codec registry.
 Every PostgreSQL built-in type has a stable numeric OID. The `DataTypeOIDs`
 dict provides named constants so user code never needs to hard-code raw
 numbers:
-```blade
+```zuri
 import postgres { DataTypeOIDs }
 echo DataTypeOIDs.Int4   # 23
 echo DataTypeOIDs.Uuid   # 2950
@@ -17,9 +17,9 @@ The `TypeRegistry` maps OIDs to encoder / decoder function pairs.  The
 singleton `DefaultRegistry` is pre-loaded with codecs for every type listed
 in the type-mapping table.  Custom types can be registered with
 `TypeRegistry.register()`.
-```blade
+```zuri
 import postgres { TypeRegistry }
-# Register a custom "money" OID → Blade number codec
+# Register a custom "money" OID → Zuri number codec
 TypeRegistry.register(790, @(buf) {   # decode binary → number
   return buf_to_int64(buf) / 100.0
 }, @(value) {                          # encode number → binary
@@ -51,7 +51,7 @@ every built-in type listed in the type-mapping table.
 Call `register()` to add support for custom types, or to override the
 default behaviour of a built-in type.
 ### Example — custom money type
-```blade
+```zuri
 import postgres { TypeRegistry }
 TypeRegistry.register(
   790,
@@ -70,9 +70,9 @@ TypeRegistry.register(
 
   - number   oid      The PostgreSQL OID to handle.
 
-  - function decoder  `@(buf_list) → value` — binary → Blade value.
+  - function decoder  `@(buf_list) → value` — binary → Zuri value.
 
-  - function encoder  `@(value)    → list`  — Blade value → byte list.
+  - function encoder  `@(value)    → list`  — Zuri value → byte list.
 
 - `decode(buf, oid)`
 
@@ -91,7 +91,7 @@ TypeRegistry.register(
 
   #### Parameters
 
-  - any    value  The Blade value to encode.
+  - any    value  The Zuri value to encode.
 
   - number oid    The PostgreSQL OID for the target column / param.
 

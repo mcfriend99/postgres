@@ -7,7 +7,7 @@
  * dict provides named constants so user code never needs to hard-code raw
  * numbers:
  *
- * ```blade
+ * ```zuri
  * import postgres { DataTypeOIDs }
  * echo DataTypeOIDs.Int4   # 23
  * echo DataTypeOIDs.Uuid   # 2950
@@ -20,10 +20,10 @@
  * in the type-mapping table.  Custom types can be registered with
  * `TypeRegistry.register()`.
  *
- * ```blade
+ * ```zuri
  * import postgres { TypeRegistry }
  *
- * # Register a custom "money" OID → Blade number codec
+ * # Register a custom "money" OID → Zuri number codec
  * TypeRegistry.register(790, @(buf) {   # decode binary → number
  *   return buf_to_int64(buf) / 100.0
  * }, @(value) {                          # encode number → binary
@@ -173,7 +173,7 @@ def _read_uint32(buf, offset) {
          buf[offset+2] * 256 + buf[offset+3]
 }
 
-# Read big-endian int64 from bytes at offset (returns Blade number; may lose
+# Read big-endian int64 from bytes at offset (returns Zuri number; may lose
 # precision for values > 2^53).
 def _read_int64(buf, offset) {
   var hi = _read_int32(buf, offset)
@@ -205,7 +205,7 @@ def _write_int64(v) {
   return _write_int32(hi) + _write_int32(lo)
 }
 
-# Convert a Blade string to a list of UTF-8 byte values.
+# Convert a Zuri string to a list of UTF-8 byte values.
 def _str_to_bytes(s) {
   var result = []
   for ch in s {
@@ -229,9 +229,9 @@ def _str_to_bytes(s) {
   return result
 }
 
-# Convert a list of UTF-8 byte values to a Blade string.
+# Convert a list of UTF-8 byte values to a Zuri string.
 def _bytes_to_str(buf) {
-  # Blade strings are UTF-8 internally; build via chr accumulation.
+  # Zuri strings are UTF-8 internally; build via chr accumulation.
   var result = ''
   var i = 0
   while i < buf.length() {
@@ -260,7 +260,7 @@ def _bytes_to_str(buf) {
 var _PG_EPOCH_OFFSET_US = 946684800 * 1000000
 
 # ---------------------------------------------------------------------------
-# Binary type decoders  (bytes list → Blade value)
+# Binary type decoders  (bytes list → Zuri value)
 # ---------------------------------------------------------------------------
 
 def _decode_bool(buf, _oid)   { return buf[0] != 0 }
@@ -380,7 +380,7 @@ def _decode_array(buf, registry) {
 }
 
 # ---------------------------------------------------------------------------
-# Binary type encoders  (Blade value → bytes list)
+# Binary type encoders  (Zuri value → bytes list)
 # ---------------------------------------------------------------------------
 
 def _encode_bool(v)   { return [v ? 1 : 0] }
@@ -509,7 +509,7 @@ def _encode_array(v, elem_oid, registry) {
  *
  * ### Example — custom money type
  *
- * ```blade
+ * ```zuri
  * import postgres { TypeRegistry }
  *
  * TypeRegistry.register(
@@ -535,8 +535,8 @@ class TypeRegistry {
    * Registers a custom codec for the given OID.
    *
    * @param number   oid      The PostgreSQL OID to handle.
-   * @param function decoder  `@(buf_list) → value` — binary → Blade value.
-   * @param function encoder  `@(value)    → list`  — Blade value → byte list.
+   * @param function decoder  `@(buf_list) → value` — binary → Zuri value.
+   * @param function encoder  `@(value)    → list`  — Zuri value → byte list.
    */
   register(oid, decoder, encoder) {
     self._decoders[oid] = decoder
@@ -561,7 +561,7 @@ class TypeRegistry {
   /**
    * Encodes `value` to a byte list using the codec for `oid`.
    *
-   * @param  any    value  The Blade value to encode.
+   * @param  any    value  The Zuri value to encode.
    * @param  number oid    The PostgreSQL OID for the target column / param.
    * @return list
    */

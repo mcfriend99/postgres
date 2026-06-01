@@ -7,7 +7,7 @@ PostgreSQL's `NOTIFY` mechanism allows one database session to signal other
 listening sessions asynchronously, enabling lightweight pub/sub patterns
 without polling.
 ### Example
-```blade
+```zuri
 import postgres { Connection }
 var conn = Connection('postgres://localhost/mydb')
 conn.connect()
@@ -71,7 +71,7 @@ This module implements the following decorated functions: `@to_string`.
   - `payload` — the notification payload (string, may be empty)
   - `pid`     — the notifying backend's process ID (number)
   Multiple callbacks may be registered; they are called in order.
-  ```blade
+  ```zuri
   listener.on(@(n) {
     echo n.channel + ': ' + n.payload
   })
@@ -93,7 +93,7 @@ This module implements the following decorated functions: `@to_string`.
   Blocks, polling for notifications every `interval_ms` milliseconds until
   `stop()` is called or `max_count` notifications have been received
   (0 = no limit).*Note:** This is a simple busy-wait loop.  For production use consider
-   running the listener in a dedicated thread using Blade's `thread` module.
+   running the listener in a dedicated thread using Zuri's `thread` module.
 
   #### Parameters
 

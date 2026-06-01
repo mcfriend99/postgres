@@ -9,7 +9,7 @@
  *
  * ### Example
  *
- * ```blade
+ * ```zuri
  * import postgres { Connection, DataTypeOIDs }
  *
  * var conn = Connection('postgres://localhost/mydb')

@@ -1,6 +1,6 @@
 # postgres
 
-An enterprise-grade PostgreSQL client library for the Blade programming language environment
+An enterprise-grade PostgreSQL client library for the Zuri programming language environment
 
 ### Package Information
 

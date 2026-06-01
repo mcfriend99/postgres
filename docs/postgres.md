@@ -2,9 +2,9 @@
 
 # Module postgres
 
-An enterprise-grade PostgreSQL client library for the Blade programming
+An enterprise-grade PostgreSQL client library for the Zuri programming
 language, implementing the PostgreSQL Frontend/Backend wire protocol
-(version 3.0) in pure Blade with full binary type encoding and decoding.
+(version 3.0) in pure Zuri with full binary type encoding and decoding.
 ## Features
 - **Single connections** via `Connection` for straightforward use-cases.
 - **Connection pooling** via `Pool` for high-throughput applications.
@@ -12,13 +12,13 @@ language, implementing the PostgreSQL Frontend/Backend wire protocol
 - **Named prepared statements** for optimised, repeatable query execution.
 - **Doubly-linked cache cursors** for memory-efficient result streaming.
 - **LISTEN / NOTIFY** for real-time async notifications.
-- **Extensible type system** — register custom OID ↔ Blade type mappings.
+- **Extensible type system** — register custom OID ↔ Zuri type mappings.
 - **Array support** — multidimensional arrays with fast binary encode/decode.
 - **SASL / MD5 / clear-text** authentication.
 - **SSL/TLS** upgrade via the `ssl` module.
 - **Auto resource cleanup** with `close()` on all disposable objects.
 ## Quick start
-```blade
+```zuri
 import postgres { Connection }
 var conn = Connection('postgres://localhost/mydb')
 conn.connect()
@@ -32,4 +32,4 @@ for row in result.rows {
 conn.close()
 ```
 
-**Copyright:** 2024, The Blade Authors
+**Copyright:** 2024, The Zuri Authors

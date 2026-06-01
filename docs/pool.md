@@ -16,7 +16,7 @@ connection is automatically returned to the pool rather than being closed.
 - **Acquire timeout** — if no connection is available within
   `pool.acquireTimeoutMillis`, a `PoolExhaustedError` is raised.
 ## Example
-```blade
+```zuri
 import postgres { Pool }
 var db = Pool({
   host:     'localhost',
@@ -109,7 +109,7 @@ This module implements the following decorated functions: `@to_string`.
 
   Runs `fn(connection)` with an acquired connection, automatically releasing
   it afterwards.  Useful for multi-statement transactions.
-  ```blade
+  ```zuri
   db.with_connection(@(conn) {
     conn.begin()
     conn.execute('update accounts set balance = balance - 100 where id = $1',

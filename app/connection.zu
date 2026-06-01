@@ -9,7 +9,7 @@
  *
  * ## Example
  *
- * ```blade
+ * ```zuri
  * import postgres { Connection, DataTypeOIDs }
  *
  * var conn = Connection('postgres://alice:secret@localhost:5432/mydb')
@@ -72,10 +72,10 @@ class Connection {
 
   /**
    * The application name sent to PostgreSQL in the startup message.
-   * Defaults to `'blade-postgres'`.
+   * Defaults to `'zuri-postgres'`.
    * @type string
    */
-  var application_name = 'blade-postgres'
+  var application_name = 'zuri-postgres'
 
   /**
    * Send / receive timeout in milliseconds.  Default: 30 000 (30 s).
@@ -222,7 +222,7 @@ class Connection {
    *
    * ### Example — cursor
    *
-   * ```blade
+   * ```zuri
    * var result = conn.query(
    *   'select * from large_table',
    *   { cursor: true, fetchSize: 500 }
@@ -319,7 +319,7 @@ class Connection {
    *
    * ### Example
    *
-   * ```blade
+   * ```zuri
    * var stmt = conn.prepare(
    *   'select * from users where id = $1',
    *   { paramTypes: [DataTypeOIDs.Int4] }
@@ -425,7 +425,7 @@ class Connection {
    * Runs `fn` inside a transaction, automatically committing on success and
    * rolling back on any exception.
    *
-   * ```blade
+   * ```zuri
    * conn.transaction(@() {
    *   conn.execute('insert into log values ($1)', { params: ['event'] })
    *   conn.execute('update counters set n = n + 1')

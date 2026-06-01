@@ -167,7 +167,7 @@ methods corresponding to each frontend message type.
 
   - string  sql          Parameterised SQL ($1, $2, …).
 
-  - list    params       Blade parameter values.
+  - list    params       Zuri parameter values.
 
   - list    param_oids   OIDs for each parameter (may be empty list).
 

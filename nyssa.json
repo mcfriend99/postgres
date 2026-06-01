@@ -1,22 +1,23 @@
 {
-  "name": "postgres", 
-  "version": "1.0.0", 
-  "description": "An enterprise-grade PostgreSQL client library for the Blade programming language environment", 
-  "homepage": "", 
+  "name": "postgres",
+  "version": "1.0.0",
+  "description": "An enterprise-grade PostgreSQL client library for the Zuri programming language environment",
+  "homepage": "",
   "tags": [
-    "postgres", 
-    "postgresql", 
-    "sql", 
-    "postgresql-client", 
-    "sql-client", 
-    "psql", 
+    "database",
+    "postgres",
+    "postgresql",
+    "sql",
+    "postgresql-client",
+    "sql-client",
+    "psql",
     "pgsql"
-  ], 
-  "author": "Richard Ore <eqliqandfriends@gmail.com>", 
-  "license": "MIT", 
+  ],
+  "author": "Richard Ore <eqliqandfriends@gmail.com>",
+  "license": "MIT",
   "sources": [
-    "https://nyssa.bladelang.org"
-  ], 
-  "deps": {}, 
+    "https://nyssa.zurilang.org"
+  ],
+  "deps": {},
   "cvs_deps": {}
 }
